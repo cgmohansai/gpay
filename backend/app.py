@@ -1,8 +1,8 @@
 from flask import Flask
 from flask_cors import CORS
 
-from config import LocalDevelopmentConfig
-from extensions import db, security
+from backend.config import LocalDevelopmentConfig
+from backend.extensions import db, security
 
 
 def create_app():
@@ -12,19 +12,16 @@ def create_app():
     # Config
     app.config.from_object(LocalDevelopmentConfig)
 
-    # Database
+    # Extensions
     db.init_app(app)
 
-    from models import User, Role
+    from backend.models import User, Role
     from flask_security import SQLAlchemyUserDatastore
 
     datastore = SQLAlchemyUserDatastore(db, User, Role)
     security.init_app(app, datastore=datastore)
 
     app.datastore = datastore
-    
-    with app.app_context():
-        db.create_all()
 
     return app
 

@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from extensions import db
+from backend.extensions import db
 
 class BaseModel(db.Model):
     __abstract__ = True

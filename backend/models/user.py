@@ -1,6 +1,6 @@
 import uuid
 from flask_security.core import UserMixin, RoleMixin
-from extensions import db
+from backend.extensions import db
 
 from .base import BaseModel
 
