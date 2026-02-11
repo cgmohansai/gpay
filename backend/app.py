@@ -3,7 +3,10 @@ from flask_cors import CORS
 
 from backend.config import LocalDevelopmentConfig
 from backend.extensions import db, security
-
+from backend.api.enrollment import enrollment_bp
+from backend.api.authentication import auth_bp
+from backend.models import User, Role
+from flask_security import SQLAlchemyUserDatastore
 
 def create_app():
     app = Flask(__name__)
@@ -15,11 +18,11 @@ def create_app():
     # Extensions
     db.init_app(app)
 
-    from backend.models import User, Role
-    from flask_security import SQLAlchemyUserDatastore
-
     datastore = SQLAlchemyUserDatastore(db, User, Role)
     security.init_app(app, datastore=datastore)
+
+    app.register_blueprint(enrollment_bp)
+    app.register_blueprint(auth_bp)
 
     app.datastore = datastore
 
